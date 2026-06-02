@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Hospital Dashboard</title>
+
+<link rel="stylesheet" href="style.css">
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<!-- LOGIN SCREEN -->
+<div id="loginPage" class="login">
+  <h2>Admin Login</h2>
+  <input type="text" id="user" placeholder="Username">
+  <input type="password" id="pass" placeholder="Password">
+  <button onclick="login()">Login</button>
+</div>
+
+<!-- MAIN DASHBOARD -->
+<div id="dashboard" class="hidden">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <h2>🏥 HMS</h2>
+    <button onclick="showSection('patients')">Patients</button>
+    <button onclick="showSection('doctors')">Doctors</button>
+    <button onclick="showSection('appointments')">Appointments</button>
+    <button onclick="logout()">Logout</button>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="content">
+
+    <!-- CARDS -->
+    <div class="cards">
+      <div class="card">Patients <h3 id="pCount">0</h3></div>
+      <div class="card">Doctors <h3 id="dCount">0</h3></div>
+      <div class="card">Appointments <h3 id="aCount">0</h3></div>
+    </div>
+
+    <!-- PATIENTS -->
+    <div id="patients" class="section">
+      <h2>Patients</h2>
+      <input id="pname" placeholder="Name">
+      <input id="page" type="number" placeholder="Age">
+      <input id="pdisease" placeholder="Disease">
+      <button onclick="addPatient()">Add</button>
+      <div id="patientList"></div>
+    </div>
+
+    <!-- DOCTORS -->
+    <div id="doctors" class="section hidden">
+      <h2>Doctors</h2>
+      <input id="dname" placeholder="Doctor Name">
+      <input id="dspec" placeholder="Specialization">
+      <button onclick="addDoctor()">Add</button>
+      <div id="doctorList"></div>
+    </div>
+
+    <!-- APPOINTMENTS -->
+    <div id="appointments" class="section hidden">
+      <h2>Appointments</h2>
+      <input id="apatient" placeholder="Patient Name">
+      <input id="adoctor" placeholder="Doctor Name">
+      <input id="adate" type="date">
+      <button onclick="addAppointment()">Book</button>
+      <div id="appointmentList"></div>
+    </div>
+
+    <!-- CHART -->
+    <canvas id="chart" width="400"></canvas>
+
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
